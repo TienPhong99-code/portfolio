@@ -9,6 +9,52 @@ const info = {
   startDate: "", // ví dụ "05/01/2027"
 };
 
+const skills = [
+  ["Viết bài và đăng bài", "Chọn từ khoá, lên dàn ý, viết bài, đăng và tối ưu bài trên WordPress."],
+  ["Tối ưu kỹ thuật SEO", "Tốc độ trang, sitemap, lập chỉ mục, chuyển hướng, dữ liệu có cấu trúc và liên kết nội bộ."],
+  ["Xây dựng website WordPress", "Lập trình giao diện từ bản thiết kế Figma, làm trang giới thiệu, dịch vụ và bán hàng."],
+  ["Nâng cấp giao diện", "Làm mới trang đang chạy, sửa hiển thị trên điện thoại, thêm khối nội dung và nút liên hệ."],
+  ["Kịch bản video ngắn", "Dùng ChatGPT, Gemini, Claude để lên ý và viết nháp, sau đó tự kiểm tra và chỉnh lại."],
+  ["Hình ảnh sản phẩm", "Dựng ảnh và video quảng cáo từ ảnh chụp bằng công cụ AI. Đọc và xuất file từ Figma."],
+  ["Nút gọi, nút Zalo", "Viết lời mời và đặt nút trong bài để người đọc nhắn hỏi mua."],
+  ["Báo cáo", "Lấy số từ Google Search Console, tổng hợp trên Google Sheets theo tuần và theo tháng."],
+];
+
+// [tên, địa chỉ, ảnh ở /assets/images/cv/<ảnh>.jpg]
+const groups = [
+  {
+    name: "Xây dựng website và làm SEO",
+    sites: [
+      ["Luxshine Hair", "https://luxshinehair.com/", "luxshine"],
+      ["Kế Toán Thuận Việt", "https://ketoanthuanviet.com/", "ketoan"],
+    ],
+  },
+  {
+    name: "Làm SEO",
+    sites: [
+      ["Gia Bảo Luxhome", "https://giabaoluxhome.com/", "giabao"],
+      ["MyChair", "https://mychair.vn/", "mychair"],
+      ["Massage Cổ Phong", "https://massagecophong.com/", "cophong"],
+      ["Tiệm Bánh MaDi", "https://tiembanhmadi.com/", "madi"],
+      ["Phụ Kiện Hafele", "https://phukienhafele.com.vn/", "hafele"],
+      ["Panaco", "https://panaco.vn/", "panaco"],
+      ["Đồng Phục Phú Quý", "https://dongphucphuquy.com/", "phuquy"],
+      ["Kim Khí Tiến Thành", "https://kimkhitienthanh.com/", "kimkhi"],
+    ],
+  },
+  {
+    name: "Xây dựng giao diện",
+    sites: [
+      ["The Sound Healing", "https://thesoundhealing.vn/", "soundhealing"],
+      ["Góc ẩm thực Acecook", "https://gocamthuc.acecookvietnam.vn/", "acecook"],
+      ["Givral Bakery", "https://givralbakery.com.vn/", "givral"],
+      ["FBShop", "https://fbshop.vn/", "fbshop"],
+      ["LTD Studio", "https://ltdstudio.vn/", "ltd"],
+      ["Cao đẳng Du lịch Sài Gòn", "https://dulichsaigon.edu.vn/", "dulich"],
+    ],
+  },
+];
+
 const description =
   "CV của Hồ Tiên Phong, ứng tuyển cộng tác viên Marketing Online: content website, kịch bản video ngắn, SEO.";
 ---
@@ -72,26 +118,12 @@ const description =
       <section class="section-card" aria-labelledby="h-viec">
         <h2 class="section-title" id="h-viec">Việc tôi làm được</h2>
         <ul class="skills-grid">
-          <li class="skill-item">
-            <strong>Content website</strong>
-            <p>Chọn từ khoá, lên dàn ý, đăng và tối ưu bài trên WordPress.</p>
-          </li>
-          <li class="skill-item">
-            <strong>Kịch bản video ngắn</strong>
-            <p>Dùng ChatGPT, Gemini, Claude để lên ý và viết nháp, sau đó tự kiểm tra và chỉnh lại.</p>
-          </li>
-          <li class="skill-item">
-            <strong>Hình ảnh sản phẩm</strong>
-            <p>Dựng ảnh và video quảng cáo từ ảnh chụp bằng công cụ AI. Đọc và xuất file từ Figma.</p>
-          </li>
-          <li class="skill-item">
-            <strong>Nút gọi, nút Zalo</strong>
-            <p>Viết lời mời và đặt nút trong bài để người đọc nhắn hỏi mua.</p>
-          </li>
-          <li class="skill-item">
-            <strong>Báo cáo</strong>
-            <p>Lấy số từ Google Search Console, tổng hợp trên Google Sheets theo tuần và theo tháng.</p>
-          </li>
+          {skills.map(([name, text]) => (
+            <li class="skill-item">
+              <strong>{name}</strong>
+              <p>{text}</p>
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -112,41 +144,31 @@ const description =
 
       <section class="section-card" aria-labelledby="h-website">
         <h2 class="section-title" id="h-website">Website đã xây dựng và SEO</h2>
+        <div class="print-strip" aria-hidden="true">
+          {groups.flatMap((group) => group.sites).slice(0, 6).map(([, , img]) => (
+            <img src={`/assets/images/cv/${img}.jpg`} alt="" width="640" height="400" />
+          ))}
+        </div>
         <div class="site-groups">
-          <div>
-            <p class="site-group-label">Xây dựng website và làm SEO</p>
-            <p class="site-links">
-              <a href="https://luxshinehair.com" target="_blank" rel="noopener noreferrer">Luxshine Hair</a>,
-              <a href="https://ketoanthuanviet.com" target="_blank" rel="noopener noreferrer">Kế Toán Thuận Việt</a>
-            </p>
-          </div>
-          <div>
-            <p class="site-group-label">Làm SEO</p>
-            <p class="site-links">
-              <a href="https://giabaoluxhome.com" target="_blank" rel="noopener noreferrer">Gia Bảo Luxhome</a>,
-              <a href="https://mychair.vn" target="_blank" rel="noopener noreferrer">MyChair</a>,
-              <a href="https://massagecophong.com" target="_blank" rel="noopener noreferrer">Massage Cổ Phong</a>,
-              <a href="https://phukienhafele.com.vn/" target="_blank" rel="noopener noreferrer">Phụ Kiện Hafele</a>,
-              <a href="https://panaco.vn/" target="_blank" rel="noopener noreferrer">Panaco</a>,
-              <a href="https://dongphucphuquy.com/" target="_blank" rel="noopener noreferrer">Đồng Phục Phú Quý</a>,
-              <a href="https://kimkhitienthanh.com/" target="_blank" rel="noopener noreferrer">Kim Khí Tiến Thành</a>,
-              <a href="https://tiembanhmadi.com" target="_blank" rel="noopener noreferrer">Tiệm Bánh MaDi</a>
-            </p>
-          </div>
-          <div>
-            <p class="site-group-label">Xây dựng giao diện</p>
-            <p class="site-links">
-              <a href="https://thesoundhealing.vn/" target="_blank" rel="noopener noreferrer">The Sound Healing</a>,
-              <a href="https://gocamthuc.acecookvietnam.vn/" target="_blank" rel="noopener noreferrer">Góc ẩm thực Acecook</a>,
-              <a href="https://givralbakery.com.vn/" target="_blank" rel="noopener noreferrer">Givral Bakery</a>,
-              <a href="https://fbshop.vn/" target="_blank" rel="noopener noreferrer">FBShop</a>,
-              <a href="https://ltdstudio.vn/" target="_blank" rel="noopener noreferrer">LTD Studio</a>,
-              <a href="https://dulichsaigon.edu.vn/" target="_blank" rel="noopener noreferrer">Cao đẳng Du lịch Sài Gòn</a>
-            </p>
-          </div>
+          {groups.map((group) => (
+            <div class="site-group">
+              <h3 class="site-group-label">{group.name}</h3>
+              <ul class="site-grid">
+                {group.sites.map(([name, url, img]) => (
+                  <li>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      <img src={`/assets/images/cv/${img}.jpg`} alt={`Trang chủ ${name}`} width="640" height="400" />
+                      <span>{name}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
+      <div class="cv-foot">
       {info.education && (
         <section class="section-card" aria-labelledby="h-hoc-van">
           <h2 class="section-title" id="h-hoc-van">Học vấn</h2>
@@ -158,6 +180,7 @@ const description =
         <h2 class="section-title" id="h-thoi-gian">Thời gian</h2>
         <p class="time-text">Làm online ngoài giờ hành chính{info.hours && `, khoảng ${info.hours} giờ mỗi tuần`}. Có máy tính và internet riêng{info.startDate && `, bắt đầu được từ ${info.startDate}`}.</p>
       </section>
+      </div>
     </div>
   </main>
   </body>
@@ -456,26 +479,56 @@ const description =
     /* Websites */
     .site-groups {
       display: grid;
-      gap: 14px;
+      gap: 28px;
     }
 
     .site-group-label {
-      margin: 0 0 6px;
-      font-size: 14px;
+      margin: 0 0 12px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--ink);
     }
 
-    .site-links {
+    .site-grid {
+      list-style: none;
       margin: 0;
-      font-size: 14px;
-      line-height: 1.75;
-      color: var(--muted);
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 12px;
     }
 
-    .site-links a {
-      font-weight: 500;
-      white-space: nowrap;
+    .site-grid a {
+      display: block;
+      color: var(--link);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+
+    .site-grid a:hover span {
+      text-decoration: underline;
+    }
+
+    .site-grid img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      margin-bottom: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+    }
+
+    .print-strip {
+      display: none;
+    }
+
+    .cv-foot {
+      display: grid;
+      gap: 24px;
     }
 
     .time-text {
@@ -514,8 +567,17 @@ const description =
         gap: 14px;
       }
 
-      .skill-item:last-child {
-        grid-column: 1 / -1;
+      .site-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px 16px;
+      }
+
+      .site-group:first-child .site-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .site-group:nth-child(2) .site-grid {
+        grid-template-columns: repeat(4, 1fr);
       }
     }
 
@@ -565,7 +627,7 @@ const description =
       .cv-header {
         background: #102A43 !important;
         color: #F8FAFC !important;
-        padding-block: 8mm 7mm;
+        padding-block: 6.5mm 5.5mm;
       }
 
       .header-grid {
@@ -599,37 +661,34 @@ const description =
       }
 
       .cv-body {
-        padding-top: 5mm;
-        gap: 3.2mm;
+        padding-top: 4mm;
+        gap: 2.4mm;
       }
 
       .section-card {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
         border-radius: 3mm;
-        padding: 3.4mm 5mm;
+        padding: 2.8mm 5mm;
         break-inside: avoid;
       }
 
       .section-title {
-        font-size: 12.5pt;
-        margin-bottom: 2.5mm;
+        font-size: 12pt;
+        margin-bottom: 1.8mm;
       }
 
       .skills-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 2.5mm;
+        gap: 1.6mm;
       }
 
       .skill-item {
-        padding: 2.5mm 3mm;
+        padding: 1.6mm 3mm;
         background: #F4F6F8 !important;
         border-radius: 2mm;
       }
 
-      .skill-item:last-child {
-        grid-column: 1 / -1;
-      }
 
       .skill-item strong {
         font-size: 9.5pt;
@@ -637,8 +696,8 @@ const description =
       }
 
       .skill-item p {
-        font-size: 8.8pt;
-        line-height: 1.35;
+        font-size: 8.6pt;
+        line-height: 1.32;
       }
 
       .exp-head {
@@ -651,13 +710,13 @@ const description =
       }
 
       .exp-list {
-        gap: 1.2mm;
+        gap: 0.7mm;
         font-size: 9.2pt;
         line-height: 1.38;
       }
 
       .site-groups {
-        gap: 2.5mm;
+        gap: 1.2mm;
       }
 
       .site-group-label {
@@ -665,15 +724,56 @@ const description =
         margin-bottom: 1mm;
       }
 
-      .site-links {
+      .print-strip {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 2mm;
+        margin-bottom: 2.5mm;
+      }
+
+      .print-strip img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: top center;
+        border: 1px solid #E2E8F0;
+        border-radius: 1mm;
+      }
+
+      .site-group-label {
+        display: inline;
+      }
+
+      .site-group-label::after {
+        content: ": ";
+      }
+
+      .site-group .site-grid,
+      .site-group:nth-child(n) .site-grid {
+        display: inline;
         font-size: 8.9pt;
         line-height: 1.5;
       }
 
-      .site-links a {
-        text-decoration: none;
-        color: #0F52BA;
-        white-space: normal;
+      .site-grid li,
+      .site-grid a {
+        display: inline;
+        font-size: 8.9pt;
+        font-weight: 500;
+      }
+
+      .site-grid li:not(:last-child) span::after {
+        content: ", ";
+      }
+
+      .site-grid img {
+        display: none;
+      }
+
+      .cv-foot {
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 3.2mm;
       }
 
       .time-text {
