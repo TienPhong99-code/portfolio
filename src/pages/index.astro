@@ -29,7 +29,6 @@ const description =
         <a href="#ket-qua">Website</a>
         <a href="#viec-lam">Việc làm được</a>
         <a href="#kinh-nghiem">Kinh nghiệm</a>
-        <a href="/cv">Xem CV</a>
       </nav>
       <a class="btn btn-header" href="mailto:phonght.dev@gmail.com">Liên hệ</a>
     </div>
@@ -48,7 +47,6 @@ const description =
           >
         </div>
         <div>
-          <p class="serp-url">phonght-dev.vercel.app</p>
           <h1>Hồ Tiên Phong</h1>
           <p class="hero-role">Lập trình website và SEO</p>
           <p class="hero-bio">
@@ -56,23 +54,12 @@ const description =
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="mailto:phonght.dev@gmail.com">phonght.dev@gmail.com</a>
-            <a class="btn btn-ghost" href="/cv">Xem CV</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="filter-wrap">
-    <div class="wrap">
-      <div class="filter-scroll" role="group" aria-label="Lọc nhóm website">
-        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
-        <button class="filter-btn" type="button" data-filter="build-seo" aria-pressed="false">Xây dựng + SEO</button>
-        <button class="filter-btn" type="button" data-filter="seo" aria-pressed="false">Làm SEO</button>
-        <button class="filter-btn" type="button" data-filter="ui" aria-pressed="false">Xây dựng giao diện</button>
-      </div>
-    </div>
-  </div>
 
   <main id="ket-qua" class="wrap section">
     <h2 class="section-title">Website đã làm</h2>
@@ -259,29 +246,45 @@ const description =
     <div class="two-col" style="margin-top: 56px;">
       <section id="viec-lam" aria-labelledby="h-viec-lam">
         <h2 class="section-title" id="h-viec-lam">Việc làm được</h2>
-        <ul class="stack-list">
+        <ul class="stack-list skill-list">
           <li class="stack-item">
-            <h3>Xây dựng website</h3>
-            <p>WordPress, React, Next.js, giao diện từ Figma, hiệu ứng GSAP.</p>
+            <h3>Viết bài và đăng bài</h3>
+            <p>Chọn từ khoá, lên dàn ý, viết bài, đăng và tối ưu bài trên WordPress.</p>
           </li>
           <li class="stack-item">
-            <h3>SEO</h3>
-            <p>Từ khoá, tối ưu bài, liên kết nội bộ, tốc độ trang, đọc Google Search Console.</p>
+            <h3>Tối ưu kỹ thuật SEO</h3>
+            <p>Tốc độ trang, sitemap, lập chỉ mục, chuyển hướng, dữ liệu có cấu trúc và liên kết nội bộ.</p>
           </li>
           <li class="stack-item">
-            <h3>Content</h3>
-            <p>Lên dàn ý, đăng bài WordPress, kịch bản video ngắn có AI hỗ trợ, ảnh sản phẩm.</p>
+            <h3>Xây dựng website WordPress</h3>
+            <p>Lập trình giao diện từ bản thiết kế Figma, làm trang giới thiệu, dịch vụ và bán hàng.</p>
           </li>
           <li class="stack-item">
-            <h3>Báo cáo tuần</h3>
-            <p>Việc đã làm, kết quả và link kiểm tra, lập trên Google Sheets.</p>
+            <h3>Nâng cấp giao diện</h3>
+            <p>Làm mới trang đang chạy, sửa hiển thị trên điện thoại, thêm khối nội dung và nút liên hệ.</p>
+          </li>
+          <li class="stack-item">
+            <h3>Kịch bản video ngắn</h3>
+            <p>Dùng ChatGPT, Gemini, Claude để lên ý và viết nháp, sau đó tự kiểm tra và chỉnh lại.</p>
+          </li>
+          <li class="stack-item">
+            <h3>Hình ảnh sản phẩm</h3>
+            <p>Dựng ảnh và video quảng cáo từ ảnh chụp bằng công cụ AI. Đọc và xuất file từ Figma.</p>
+          </li>
+          <li class="stack-item">
+            <h3>Nút gọi, nút Zalo</h3>
+            <p>Viết lời mời và đặt nút trong bài để người đọc nhắn hỏi mua.</p>
+          </li>
+          <li class="stack-item">
+            <h3>Báo cáo</h3>
+            <p>Lấy số từ Google Search Console, tổng hợp trên Google Sheets theo tuần và theo tháng.</p>
           </li>
         </ul>
       </section>
 
       <section id="kinh-nghiem" aria-labelledby="h-kinh-nghiem">
         <h2 class="section-title" id="h-kinh-nghiem">Kinh nghiệm</h2>
-        <ul class="stack-list">
+        <ul class="stack-list exp-list">
           <li class="stack-item">
             <span class="exp-time">2023 đến nay</span>
             <h3>Lập trình website và SEO</h3>
@@ -303,28 +306,6 @@ const description =
   <footer class="wrap footer">
     <span>Hồ Tiên Phong · Lập trình website và SEO</span>
   </footer>
-
-    <script is:inline>
-(function () {
-      var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
-      var groups = Array.prototype.slice.call(document.querySelectorAll(".group-block"));
-
-      function applyFilter(value) {
-        buttons.forEach(function (b) {
-          b.setAttribute("aria-pressed", b.getAttribute("data-filter") === value ? "true" : "false");
-        });
-        groups.forEach(function (g) {
-          g.hidden = value !== "all" && g.getAttribute("data-group") !== value;
-        });
-      }
-
-      buttons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          applyFilter(btn.getAttribute("data-filter"));
-        });
-      });
-    })();
-    </script>
   </body>
 </html>
 
@@ -555,11 +536,6 @@ const description =
       object-position: top center;
     }
 
-    .serp-url {
-      font-size: 13px;
-      color: #99F6E4;
-      margin: 0 0 6px;
-    }
 
     .hero h1 {
       font-family: var(--font-display);
@@ -590,51 +566,11 @@ const description =
       gap: 12px;
     }
 
-    /* Filter strip: single horizontal scroll row on 390px */
-    .filter-wrap {
-      background: var(--surface);
-      padding-block: 14px;
-      position: sticky;
-      top: 60px;
-      z-index: 20;
-    }
 
-    .filter-scroll {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
 
-    .filter-scroll::-webkit-scrollbar {
-      display: none;
-    }
 
-    .filter-btn {
-      flex: 0 0 auto;
-      min-height: 44px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
 
-    .filter-btn:hover {
-      border-color: var(--ink);
-    }
 
-    .filter-btn[aria-pressed="true"] {
-      background: var(--hero-bg);
-      color: var(--hero-ink);
-      border-color: var(--hero-bg);
-    }
 
     /* Sections */
     .section {
@@ -657,9 +593,6 @@ const description =
       margin-bottom: 0;
     }
 
-    .group-block[hidden] {
-      display: none;
-    }
 
     .group-title {
       font-size: 20px;
@@ -842,7 +775,7 @@ const description =
       .avatar-box {
         width: 120px;
         height: 120px;
-        margin-top: 32px;
+        margin-top: 10px;
       }
 
       .featured-grid {
@@ -861,8 +794,15 @@ const description =
 
 
       .two-col {
+        gap: 64px;
+      }
+
+      .skill-list {
         grid-template-columns: 1fr 1fr;
-        gap: 48px;
+      }
+
+      .exp-list {
+        grid-template-columns: 2fr 1fr 1fr;
       }
 
     }
@@ -883,5 +823,21 @@ const description =
     }
   
     .hero :focus-visible, .topbar :focus-visible { outline-color: #5EEAD4; }
-    #ket-qua, #viec-lam, #kinh-nghiem { scroll-margin-top: 140px; }
+    #ket-qua, #viec-lam, #kinh-nghiem { scroll-margin-top: 76px; }
+
+    .footer {
+      text-align: center;
+    }
+
+    /* Banner điện thoại canh giữa */
+    @media (max-width: 767px) {
+      .hero-main {
+        justify-items: center;
+        text-align: center;
+      }
+
+      .hero .cta-row {
+        justify-content: center;
+      }
+    }
 </style>
