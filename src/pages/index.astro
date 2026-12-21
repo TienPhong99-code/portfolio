@@ -35,18 +35,8 @@ const description =
     </div>
   </header>
 
-  <section class="hero" aria-label="Giới thiệu và câu truy vấn">
+  <section class="hero" aria-label="Giới thiệu">
     <div class="wrap">
-      <form class="query-box" onsubmit="return false;">
-        <label class="query-label" for="cau-hoi">Câu tìm kiếm</label>
-        <select class="query-select" id="cau-hoi" aria-label="Chọn câu tìm kiếm có sẵn">
-          <option value="all">người làm website và SEO</option>
-          <option value="build-seo">xây dựng website và SEO</option>
-          <option value="seo">làm SEO cho website bán hàng</option>
-          <option value="ui">xây dựng giao diện website</option>
-        </select>
-        <p class="query-note">Chọn một câu để lọc danh sách website bên dưới.</p>
-      </form>
 
       <div class="hero-main">
         <div class="avatar-box">
@@ -237,12 +227,10 @@ const description =
 
     <script is:inline>
 (function () {
-      var select = document.getElementById("cau-hoi");
       var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
       var groups = Array.prototype.slice.call(document.querySelectorAll(".group-block"));
 
       function applyFilter(value) {
-        if (select && select.value !== value) select.value = value;
         buttons.forEach(function (b) {
           b.setAttribute("aria-pressed", b.getAttribute("data-filter") === value ? "true" : "false");
         });
@@ -256,12 +244,6 @@ const description =
           applyFilter(btn.getAttribute("data-filter"));
         });
       });
-
-      if (select) {
-        select.addEventListener("change", function () {
-          applyFilter(select.value);
-        });
-      }
     })();
     </script>
   </body>
@@ -460,47 +442,16 @@ const description =
       color: var(--ink);
     }
 
-    /* Bold hero block with query selector */
+    /* Hero */
     .hero {
       background: var(--hero-bg);
       color: var(--hero-ink);
       padding-block: 28px 44px;
     }
 
-    .query-box {
-      background: var(--hero-panel);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 28px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
 
-    .query-label {
-      font-size: 13px;
-      color: var(--hero-muted);
-    }
 
-    .query-select {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(248, 250, 252, 0.25);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-    }
 
-    .query-note {
-      margin: 0;
-      font-size: 13px;
-      color: var(--hero-muted);
-    }
 
     .hero-main {
       display: grid;
@@ -849,14 +800,7 @@ const description =
         padding-block: 40px 64px;
       }
 
-      .query-box {
-        grid-template-columns: auto 1fr;
-        align-items: center;
-      }
 
-      .query-note {
-        grid-column: 1 / -1;
-      }
 
       .hero-main {
         grid-template-columns: 120px 1fr;
