@@ -71,7 +71,9 @@ const description =
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#0f4a3c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="/assets/fonts/SFProDisplay/stylesheet.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>CV Hồ Tiên Phong | Marketing Online</title>
     <meta name="description" content={description} />
     <meta property="og:title" content="CV Hồ Tiên Phong" />
@@ -176,7 +178,7 @@ const description =
   body {
     background: #fff;
     color: var(--ink);
-    font: 400 1.0625rem/1.6 "SF Pro Display", system-ui, sans-serif;
+    font: 400 1rem/1.65 "Plus Jakarta Sans", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -192,7 +194,8 @@ const description =
   }
 
   h1 {
-    font-size: clamp(2.75rem, 11.5vw, 7.25rem);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(2.75rem, 11.5vw, 6.5rem);
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.03em;
@@ -274,6 +277,7 @@ const description =
 
   h2 {
     color: var(--green);
+    font-family: "Fraunces", Georgia, serif;
     font-size: 1.375rem;
     font-weight: 700;
     line-height: 1.3;

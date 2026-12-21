@@ -1,50 +1,939 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
-import Services from "../components/Services.astro";
-import About from "../components/About.astro";
-import Projects from "../components/Projects.astro";
-import Contact from "../components/Contact.astro";
-import Tech from "../components/Tech.astro";
-import Experience from "../components/Experience.astro";
-import Connect from "../components/Connect.astro";
-import Footer from "../components/Footer.astro";
-
-const title = "Hồ Tiên Phong FrontEnd Developer";
+const title = "Hồ Tiên Phong | Lập trình website và SEO";
 const description =
-  "Tôi không chỉ xây dựng website, tôi xây dựng sự tin tưởng và cảm xúc của người dùng";
+  "Hồ Tiên Phong làm website, SEO và content: các website đã xây dựng và làm SEO, kinh nghiệm, liên hệ.";
 ---
 
-<BaseLayout title={title} description={description}>
-  <main class="main overflow-hidden">
-    <Header />
-    <div class="hero-about-wrapper">
-      <Hero />
-      <About />
-    </div>
-    <Experience />
-    <Projects />
-    <Tech />
-    <Services />
-    <Connect />
-    <Footer />
-  </main>
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0F4A3C" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+  <a class="skip-link" href="#ket-qua">Chuyển tới danh sách website</a>
 
-  <!-- Spline 3D Modal -->
-  <div class="spline-modal overflow-hidden">
-    <div class="w-full h-full scale-125">
-      <spline-viewer
-        url="https://prod.spline.design/RVgHNKrWQ5MfYf3F/scene.splinecode"
-      ></spline-viewer>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#">Hồ Tiên Phong</a>
+      <nav class="topbar-nav" aria-label="Điều hướng">
+        <a href="#ket-qua">Website</a>
+        <a href="#viec-lam">Việc làm được</a>
+        <a href="#kinh-nghiem">Kinh nghiệm</a>
+        <a href="/cv">Xem CV</a>
+      </nav>
+      <a class="btn btn-header" href="mailto:phonght.dev@gmail.com">Liên hệ</a>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Giới thiệu và câu truy vấn">
+    <div class="wrap">
+      <form class="query-box" onsubmit="return false;">
+        <label class="query-label" for="cau-hoi">Câu tìm kiếm</label>
+        <select class="query-select" id="cau-hoi" aria-label="Chọn câu tìm kiếm có sẵn">
+          <option value="all">người làm website và SEO</option>
+          <option value="build-seo">xây dựng website và SEO</option>
+          <option value="seo">làm SEO cho website bán hàng</option>
+          <option value="ui">xây dựng giao diện website</option>
+        </select>
+        <p class="query-note">Chọn một câu để lọc danh sách website bên dưới.</p>
+      </form>
+
+      <div class="hero-main">
+        <div class="avatar-box">
+          <img
+            src="/assets/images/avatar.png"
+            alt="Ảnh chân dung Hồ Tiên Phong mặc vest đen và áo vàng nhạt"
+            width="480"
+            height="480"
+          >
+        </div>
+        <div>
+          <p class="serp-url">phonght-dev.vercel.app</p>
+          <h1>Hồ Tiên Phong</h1>
+          <p class="hero-role">Lập trình website và SEO</p>
+          <p class="hero-bio">
+            Tôi làm website và SEO tại một công ty thiết kế website. Hằng ngày tôi làm việc với nội dung của nhiều website bán hàng: tìm từ khoá, đăng và tối ưu bài, đọc số liệu rồi sửa tiếp.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="mailto:phonght.dev@gmail.com">phonght.dev@gmail.com</a>
+            <a class="btn btn-ghost" href="/cv">Xem CV</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="filter-wrap">
+    <div class="wrap">
+      <div class="filter-scroll" role="group" aria-label="Lọc nhóm website">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+        <button class="filter-btn" type="button" data-filter="build-seo" aria-pressed="false">Xây dựng + SEO</button>
+        <button class="filter-btn" type="button" data-filter="seo" aria-pressed="false">Làm SEO</button>
+        <button class="filter-btn" type="button" data-filter="ui" aria-pressed="false">Xây dựng giao diện</button>
+      </div>
     </div>
   </div>
-  <script
-    is:inline
-    type="module"
-    src="https://unpkg.com/@splinetool/viewer@1.12.69/build/spline-viewer.js"
-  ></script>
 
-  <script src="../scripts/animations.js"></script>
-  <script src="../scripts/particles.js"></script>
-</BaseLayout>
+  <main id="ket-qua" class="wrap section">
+    <h2 class="section-title">Website đã làm</h2>
+
+    <section class="group-block" data-group="build-seo" aria-labelledby="g-build-seo">
+      <h3 class="group-title" id="g-build-seo">Xây dựng website và làm SEO</h3>
+      <div class="featured-grid">
+        <article class="result-card">
+          <a class="result-shot" href="https://luxshinehair.com" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/images/work-luxshine.jpg" alt="Trang chủ Luxshine Hair" width="1200" height="750" loading="lazy">
+          </a>
+          <p class="result-url">luxshinehair.com</p>
+          <h4 class="result-title"><a href="https://luxshinehair.com" target="_blank" rel="noopener noreferrer">Luxshine Hair</a></h4>
+          <p class="result-desc">Tóc xuất khẩu, trang tiếng Anh. Xây dựng website và triển khai SEO.</p>
+        </article>
+
+        <article class="result-card">
+          <a class="result-shot" href="https://ketoanthuanviet.com" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/images/work-ketoan.jpg" alt="Trang chủ Kế Toán Thuận Việt" width="1200" height="750" loading="lazy">
+          </a>
+          <p class="result-url">ketoanthuanviet.com</p>
+          <h4 class="result-title"><a href="https://ketoanthuanviet.com" target="_blank" rel="noopener noreferrer">Kế Toán Thuận Việt</a></h4>
+          <p class="result-desc">Dịch vụ kế toán thuế. Xây dựng website và triển khai SEO.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="group-block" data-group="seo" aria-labelledby="g-seo">
+      <h3 class="group-title" id="g-seo">Website làm SEO</h3>
+      <div class="seo-grid">
+        <article class="seo-item">
+          <a class="seo-thumb" href="https://giabaoluxhome.com" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/images/work-giabao.jpg" alt="Trang chủ Gia Bảo Luxhome" width="1200" height="750" loading="lazy">
+          </a>
+          <div class="seo-body">
+            <p class="result-url">giabaoluxhome.com</p>
+            <h4 class="result-title"><a href="https://giabaoluxhome.com" target="_blank" rel="noopener noreferrer">Gia Bảo Luxhome</a></h4>
+            <p class="result-desc">Két sắt, thiết bị gia đình.</p>
+          </div>
+        </article>
+
+        <article class="seo-item">
+          <a class="seo-thumb" href="https://mychair.vn" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/images/work-mychair.jpg" alt="Trang chủ MyChair" width="1200" height="750" loading="lazy">
+          </a>
+          <div class="seo-body">
+            <p class="result-url">mychair.vn</p>
+            <h4 class="result-title"><a href="https://mychair.vn" target="_blank" rel="noopener noreferrer">MyChair</a></h4>
+            <p class="result-desc">Nội thất văn phòng.</p>
+          </div>
+        </article>
+
+        <article class="seo-item">
+          <a class="seo-thumb" href="https://massagecophong.com" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/images/work-cophong.jpg" alt="Trang chủ Massage Cổ Phong" width="1200" height="750" loading="lazy">
+          </a>
+          <div class="seo-body">
+            <p class="result-url">massagecophong.com</p>
+            <h4 class="result-title"><a href="https://massagecophong.com" target="_blank" rel="noopener noreferrer">Massage Cổ Phong</a></h4>
+            <p class="result-desc">Massage cổ truyền, gội đầu dưỡng sinh.</p>
+          </div>
+        </article>
+
+        <article class="seo-item">
+          <a class="seo-thumb" href="https://tiembanhmadi.com" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/images/work-madi.jpg" alt="Trang chủ Tiệm Bánh MaDi" width="1200" height="750" loading="lazy">
+          </a>
+          <div class="seo-body">
+            <p class="result-url">tiembanhmadi.com</p>
+            <h4 class="result-title"><a href="https://tiembanhmadi.com" target="_blank" rel="noopener noreferrer">Tiệm Bánh MaDi</a></h4>
+            <p class="result-desc">Bánh kem.</p>
+          </div>
+        </article>
+      </div>
+
+      <ul class="link-grid" aria-label="Các website làm SEO khác">
+        <li><a href="https://phukienhafele.com.vn/" target="_blank" rel="noopener noreferrer"><span>Phụ Kiện Hafele</span><span class="link-host">phukienhafele.com.vn</span></a></li>
+        <li><a href="https://panaco.vn/" target="_blank" rel="noopener noreferrer"><span>Panaco</span><span class="link-host">panaco.vn</span></a></li>
+        <li><a href="https://dongphucphuquy.com/" target="_blank" rel="noopener noreferrer"><span>Đồng Phục Phú Quý</span><span class="link-host">dongphucphuquy.com</span></a></li>
+        <li><a href="https://kimkhitienthanh.com/" target="_blank" rel="noopener noreferrer"><span>Kim Khí Tiến Thành</span><span class="link-host">kimkhitienthanh.com</span></a></li>
+      </ul>
+    </section>
+
+    <section class="group-block" data-group="ui" aria-labelledby="g-ui">
+      <h3 class="group-title" id="g-ui">Website xây dựng giao diện</h3>
+      <ul class="link-grid">
+        <li><a href="https://thesoundhealing.vn/" target="_blank" rel="noopener noreferrer"><span>The Sound Healing</span><span class="link-host">thesoundhealing.vn</span></a></li>
+        <li><a href="https://gocamthuc.acecookvietnam.vn/" target="_blank" rel="noopener noreferrer"><span>Góc ẩm thực Acecook</span><span class="link-host">gocamthuc.acecookvietnam.vn</span></a></li>
+        <li><a href="https://givralbakery.com.vn/" target="_blank" rel="noopener noreferrer"><span>Givral Bakery</span><span class="link-host">givralbakery.com.vn</span></a></li>
+        <li><a href="https://fbshop.vn/" target="_blank" rel="noopener noreferrer"><span>FBShop</span><span class="link-host">fbshop.vn</span></a></li>
+        <li><a href="https://ltdstudio.vn/" target="_blank" rel="noopener noreferrer"><span>LTD Studio</span><span class="link-host">ltdstudio.vn</span></a></li>
+        <li><a href="https://dulichsaigon.edu.vn/" target="_blank" rel="noopener noreferrer"><span>Cao đẳng Du lịch Sài Gòn</span><span class="link-host">dulichsaigon.edu.vn</span></a></li>
+      </ul>
+    </section>
+
+    <div class="two-col spaced">
+      <section id="viec-lam" aria-labelledby="h-viec-lam">
+        <h2 class="section-title" id="h-viec-lam">Việc làm được</h2>
+        <ul class="stack-list">
+          <li class="stack-item">
+            <h3>Xây dựng website</h3>
+            <p>WordPress, React, Next.js, giao diện từ Figma, hiệu ứng GSAP.</p>
+          </li>
+          <li class="stack-item">
+            <h3>SEO</h3>
+            <p>Từ khoá, tối ưu bài, liên kết nội bộ, tốc độ trang, đọc Google Search Console.</p>
+          </li>
+          <li class="stack-item">
+            <h3>Content</h3>
+            <p>Lên dàn ý, đăng bài WordPress, kịch bản video ngắn có AI hỗ trợ, ảnh sản phẩm.</p>
+          </li>
+          <li class="stack-item">
+            <h3>Báo cáo tuần</h3>
+            <p>Việc đã làm, kết quả và link kiểm tra, lập trên Google Sheets.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="kinh-nghiem" aria-labelledby="h-kinh-nghiem">
+        <h2 class="section-title" id="h-kinh-nghiem">Kinh nghiệm</h2>
+        <ul class="stack-list">
+          <li class="stack-item">
+            <span class="exp-time">2023 đến nay</span>
+            <h3>Lập trình website và SEO</h3>
+            <p>Công ty thiết kế website: theo dõi và tối ưu SEO cho hơn 20 website khách hàng; gắn nút gọi và Zalo vào bài viết cho 9 website; lập báo cáo tuần cho khách.</p>
+          </li>
+          <li class="stack-item">
+            <span class="exp-time">2022 đến 2023</span>
+            <h3>Junior Frontend Developer</h3>
+          </li>
+          <li class="stack-item">
+            <span class="exp-time">2021 đến 2022</span>
+            <h3>Frontend Intern</h3>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="contact-band spaced" id="lien-he" aria-labelledby="h-lien-he">
+      <h2 id="h-lien-he">Liên hệ</h2>
+      <p>Bạn cần cộng tác viên content, marketing online, hoặc cần làm website và SEO? Gửi email cho tôi.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:phonght.dev@gmail.com">phonght.dev@gmail.com</a>
+        <a class="btn btn-ghost" href="/cv">Xem CV</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Hồ Tiên Phong, lập trình website và SEO</span>
+  </footer>
+
+    <script is:inline>
+(function () {
+      var select = document.getElementById("cau-hoi");
+      var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+      var groups = Array.prototype.slice.call(document.querySelectorAll(".group-block"));
+
+      function applyFilter(value) {
+        if (select && select.value !== value) select.value = value;
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-filter") === value ? "true" : "false");
+        });
+        groups.forEach(function (g) {
+          g.hidden = value !== "all" && g.getAttribute("data-group") !== value;
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyFilter(btn.getAttribute("data-filter"));
+        });
+      });
+
+      if (select) {
+        select.addEventListener("change", function () {
+          applyFilter(select.value);
+          document.getElementById("ket-qua").scrollIntoView();
+        });
+      }
+    })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+    :root {
+      --ink: #1C2B26;
+      --muted: #4A5B54;
+      --bg: #F1F5F3;
+      --surface: #FFFFFF;
+      --hero-bg: #0F4A3C;
+      --hero-panel: #1C5E4E;
+      --hero-ink: #FFFFFF;
+      --hero-muted: #DCEBE4;
+      --accent: #FFD15C;
+      --link: #0B5FA5;
+      --link-hover: #08467A;
+      --line: #D3DED9;
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-display: "Fraunces", Georgia, serif;
+      --max: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--link);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      padding: 12px 16px;
+      z-index: 50;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding-inline: 20px;
+    }
+
+    /* Header: 390px strictly brand + 1 CTA */
+    .topbar {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+    }
+
+    .brand {
+      color: var(--hero-ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .topbar-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topbar-nav a {
+      color: var(--hero-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding-inline: 10px;
+      border-radius: 6px;
+    }
+
+    .topbar-nav a:hover {
+      color: var(--hero-ink);
+      background: var(--hero-panel);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-header {
+      background: var(--accent);
+      color: var(--hero-bg);
+      padding-inline: 14px;
+      font-size: 14px;
+    }
+
+    .btn-header:hover {
+      background: #FFE09A;
+      color: var(--hero-bg);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--hero-bg);
+    }
+
+    .btn-primary:hover {
+      background: #FFE09A;
+      color: var(--hero-bg);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--hero-ink);
+      border-color: rgba(248, 250, 252, 0.35);
+    }
+
+    .btn-ghost:hover {
+      background: var(--hero-panel);
+      color: var(--hero-ink);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* Bold hero block with query selector */
+    .hero {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      padding-block: 28px 44px;
+    }
+
+    .query-box {
+      background: var(--hero-panel);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .query-label {
+      font-size: 13px;
+      color: var(--hero-muted);
+    }
+
+    .query-select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(248, 250, 252, 0.25);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .query-note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--hero-muted);
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .avatar-box {
+      width: 136px;
+      height: 136px;
+      border-radius: 14px;
+      background: var(--accent);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .serp-url {
+      font-size: 13px;
+      color: var(--hero-muted);
+      margin: 0 0 6px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 12vw, 5.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      color: var(--hero-ink);
+    }
+
+    .hero-role {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .hero-bio {
+      margin: 0 0 22px;
+      color: var(--hero-muted);
+      max-width: 60ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Filter strip: single horizontal scroll row on 390px */
+    .filter-wrap {
+      background: var(--surface);
+      padding-block: 14px;
+      position: sticky;
+      top: 60px;
+      z-index: 20;
+    }
+
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      border-color: var(--hero-bg);
+    }
+
+    /* Sections */
+    .section {
+      padding-block: 52px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 5vw, 2.5rem);
+      line-height: 1.26;
+      letter-spacing: -0.02em;
+      margin: 0 0 28px;
+    }
+
+    .group-block {
+      margin-bottom: 48px;
+    }
+
+    .group-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .group-block[hidden] {
+      display: none;
+    }
+
+    .group-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0 0 18px;
+    }
+
+    /* Group 1: Build + SEO — large cards on both mobile and desktop */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .result-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .result-shot {
+      display: block;
+      aspect-ratio: 1440 / 900;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .result-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.25s ease;
+    }
+
+    .result-shot:hover img {
+      transform: scale(1.02);
+    }
+
+    .result-url {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .result-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .result-title a {
+      text-decoration: none;
+    }
+
+    .result-title a:hover {
+      text-decoration: underline;
+    }
+
+    .result-desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Group 2: SEO — compact horizontal thumbnail + text on mobile, 2-col grid on desktop */
+    .seo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .seo-item {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .seo-thumb {
+      display: block;
+      aspect-ratio: 1440 / 900;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .seo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .seo-body .result-title {
+      font-size: 16px;
+    }
+
+    /* Link lists (no repeated labels) */
+    .link-grid {
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .link-grid a {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 60px;
+      padding: 10px 14px;
+      line-height: 1.45;
+      background: var(--surface);
+      border-radius: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .link-grid a:hover {
+      color: var(--link);
+    }
+
+    .link-host {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    /* Capabilities & Experience */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+
+    .stack-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 24px;
+    }
+
+    .stack-item {
+      max-width: 34rem;
+    }
+
+    .stack-item h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .stack-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .exp-time {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--hero-bg);
+      margin-bottom: 4px;
+    }
+
+    /* Contact */
+    .contact-band {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      border-radius: 16px;
+      padding: 36px 24px;
+    }
+
+    .contact-band h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      line-height: 1.26;
+      margin: 0 0 10px;
+    }
+
+    .contact-band p {
+      margin: 0 0 22px;
+      color: var(--hero-muted);
+      max-width: 56ch;
+    }
+
+    .footer {
+      padding-block: 24px 36px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 768px) {
+      .topbar-nav {
+        display: flex;
+      }
+
+      .hero {
+        padding-block: 40px 64px;
+      }
+
+      .query-box {
+        grid-template-columns: auto 1fr;
+        align-items: center;
+      }
+
+      .query-note {
+        grid-column: 1 / -1;
+      }
+
+      .hero-main {
+        grid-template-columns: 220px 1fr;
+        gap: 36px;
+      }
+
+      .avatar-box {
+        width: 220px;
+        height: 220px;
+      }
+
+      .featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+
+      .seo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .seo-item {
+        grid-template-columns: 128px 1fr;
+      }
+
+      .link-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+
+      .contact-band {
+        padding: 48px 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .btn,
+      .result-shot img {
+        transition: none;
+      }
+
+      .result-shot:hover img {
+        transform: none;
+      }
+    }
+  
+    .hero :focus-visible,
+    .topbar :focus-visible,
+    .contact-band :focus-visible {
+      outline-color: #FFFFFF;
+    }
+
+    .group-block,
+    #ket-qua,
+    #viec-lam,
+    #kinh-nghiem {
+      scroll-margin-top: 150px;
+    }
+
+    .spaced {
+      margin-top: 64px;
+    }
+
+    @media (min-width: 768px) {
+      .link-grid a {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+      }
+    }
+</style>
