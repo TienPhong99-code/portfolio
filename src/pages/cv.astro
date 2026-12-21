@@ -25,11 +25,38 @@ const jobs = [
   "Trước đó làm giao diện website WordPress và React cho các thương hiệu tại Việt Nam.",
 ];
 
-const sites = [
-  ["Góc ẩm thực Acecook", "https://gocamthuc.acecookvietnam.vn/"],
-  ["Yola", "https://yola.vn/"],
-  ["Givral Bakery", "https://givralbakery.com.vn/"],
-  ["FBShop", "https://fbshop.vn/"],
+const works = [
+  {
+    name: "Xây dựng website và làm SEO",
+    sites: [
+      ["Luxshine Hair", "https://luxshinehair.com/"],
+      ["Kế Toán Thuận Việt", "https://ketoanthuanviet.com/"],
+    ],
+  },
+  {
+    name: "Làm SEO",
+    sites: [
+      ["Gia Bảo Luxhome", "https://giabaoluxhome.com/"],
+      ["MyChair", "https://mychair.vn/"],
+      ["Massage Cổ Phong", "https://massagecophong.com/"],
+      ["Phụ Kiện Hafele", "https://phukienhafele.com.vn/"],
+      ["Panaco", "https://panaco.vn/"],
+      ["Đồng Phục Phú Quý", "https://dongphucphuquy.com/"],
+      ["Kim Khí Tiến Thành", "https://kimkhitienthanh.com/"],
+      ["Tiệm Bánh MaDi", "https://tiembanhmadi.com/"],
+    ],
+  },
+  {
+    name: "Xây dựng giao diện",
+    sites: [
+      ["The Sound Healing", "https://thesoundhealing.vn/"],
+      ["Góc ẩm thực Acecook", "https://gocamthuc.acecookvietnam.vn/"],
+      ["Givral Bakery", "https://givralbakery.com.vn/"],
+      ["FBShop", "https://fbshop.vn/"],
+      ["LTD Studio", "https://ltdstudio.vn/"],
+      ["Cao đẳng Du lịch Sài Gòn", "https://dulichsaigon.edu.vn/"],
+    ],
+  },
 ];
 
 const description =
@@ -53,10 +80,11 @@ const description =
   <body>
     <header class="top">
       <div class="wrap">
+        <img class="avatar" src="/assets/images/avatar.png" alt="Ảnh chân dung Hồ Tiên Phong" width="480" height="480" />
         <h1>Hồ Tiên Phong</h1>
         <p class="role">Ứng tuyển cộng tác viên Marketing Online</p>
         <p class="intro">
-          Tôi làm website và SEO tại Mona Media, muốn nhận thêm việc content
+          Tôi làm website và SEO tại một công ty thiết kế website, muốn nhận thêm việc content
           online và gắn bó lâu dài. Hằng ngày tôi làm việc với nội dung của nhiều
           website bán hàng: tìm từ khoá, đăng và tối ưu bài, đọc số liệu rồi sửa
           tiếp.
@@ -86,38 +114,25 @@ const description =
       <section>
         <h2>Kinh nghiệm</h2>
         <div>
-          <h3>Mona Media</h3>
+          <h3>Công ty thiết kế website</h3>
           <p class="sub">Lập trình website và SEO, từ 2023 đến nay</p>
           <ul>{jobs.map((job) => <li>{job}</li>)}</ul>
         </div>
       </section>
 
       <section>
-        <h2>Sản phẩm đã làm</h2>
+        <h2>Website đã xây dựng và SEO</h2>
         <div class="works">
-          <div>
-            <h3>Blog cá nhân hướng dẫn dùng AI</h3>
-            <p>
-              6 bài đã đăng, có bài hướng dẫn làm video quảng cáo sản phẩm từ ảnh
-              chụp. Tôi chọn chủ đề, chạy thử công cụ, kiểm tra số liệu và duyệt
-              bài; AI hỗ trợ viết nháp.
-            </p>
-          </div>
-          <div>
-            <h3>Dự án video Short cá nhân</h3>
-            <p>
-              Xây dựng ý tưởng, lời và quy trình sản xuất cho video dọc dưới 60
-              giây.
-            </p>
-          </div>
-          <div>
-            <h3>Website đã tham gia làm giao diện</h3>
-            <ul class="links">
-              {sites.map(([name, url]) => (
-                <li><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>
-              ))}
-            </ul>
-          </div>
+          {works.map((group) => (
+            <div>
+              <h3>{group.name}</h3>
+              <ul class="links">
+                {group.sites.map(([name, url]) => (
+                  <li><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -182,6 +197,15 @@ const description =
     line-height: 1.08;
     letter-spacing: -0.03em;
     margin-left: -0.04em;
+  }
+
+  .avatar {
+    display: block;
+    width: 7.5rem;
+    height: 7.5rem;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: var(--sun);
   }
 
   .role {
@@ -309,6 +333,21 @@ const description =
     text-underline-offset: 0.2em;
   }
 
+  @media (min-width: 60rem) {
+    .top .wrap {
+      position: relative;
+    }
+
+    .avatar {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 13.5rem;
+      height: 13.5rem;
+      margin: 0;
+    }
+  }
+
   @media (max-width: 44rem) {
     section {
       grid-template-columns: 1fr;
@@ -343,6 +382,19 @@ const description =
       padding: 11mm 0 8mm;
     }
 
+    .top .wrap {
+      position: relative;
+    }
+
+    .avatar {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 30mm;
+      height: 30mm;
+      margin: 0;
+    }
+
     h1 {
       font-size: 38pt;
     }
@@ -352,7 +404,7 @@ const description =
     }
 
     .intro {
-      max-width: none;
+      max-width: 138mm;
       margin-top: 0.8rem;
     }
 
