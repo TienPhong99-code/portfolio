@@ -9,7 +9,7 @@ const description =
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0F4A3C" />
+    <meta name="theme-color" content="#102A43" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,8 +53,8 @@ const description =
           <img
             src="/assets/images/avatar.png"
             alt="Ảnh chân dung Hồ Tiên Phong mặc vest đen và áo vàng nhạt"
-            width="480"
-            height="480"
+            width="220"
+            height="220"
           >
         </div>
         <div>
@@ -178,7 +178,7 @@ const description =
       </ul>
     </section>
 
-    <div class="two-col spaced">
+    <div class="two-col" style="margin-top: 56px;">
       <section id="viec-lam" aria-labelledby="h-viec-lam">
         <h2 class="section-title" id="h-viec-lam">Việc làm được</h2>
         <ul class="stack-list">
@@ -221,7 +221,7 @@ const description =
       </section>
     </div>
 
-    <section class="contact-band spaced" id="lien-he" aria-labelledby="h-lien-he">
+    <section class="contact-band" id="lien-he" style="margin-top: 56px;" aria-labelledby="h-lien-he">
       <h2 id="h-lien-he">Liên hệ</h2>
       <p>Bạn cần cộng tác viên content, marketing online, hoặc cần làm website và SEO? Gửi email cho tôi.</p>
       <div class="cta-row">
@@ -232,7 +232,7 @@ const description =
   </main>
 
   <footer class="wrap footer">
-    <span>Hồ Tiên Phong, lập trình website và SEO</span>
+    <span>Hồ Tiên Phong · Lập trình website và SEO</span>
   </footer>
 
     <script is:inline>
@@ -260,7 +260,6 @@ const description =
       if (select) {
         select.addEventListener("change", function () {
           applyFilter(select.value);
-          document.getElementById("ket-qua").scrollIntoView();
         });
       }
     })();
@@ -270,18 +269,18 @@ const description =
 
 <style is:global>
     :root {
-      --ink: #1C2B26;
-      --muted: #4A5B54;
-      --bg: #F1F5F3;
+      --ink: #0F172A;
+      --muted: #475569;
+      --bg: #F4F6F8;
       --surface: #FFFFFF;
-      --hero-bg: #0F4A3C;
-      --hero-panel: #1C5E4E;
-      --hero-ink: #FFFFFF;
-      --hero-muted: #DCEBE4;
-      --accent: #FFD15C;
-      --link: #0B5FA5;
-      --link-hover: #08467A;
-      --line: #D3DED9;
+      --hero-bg: #102A43;
+      --hero-panel: #1B3B5A;
+      --hero-ink: #F8FAFC;
+      --hero-muted: #CBD5E1;
+      --accent: #0F766E;
+      --link: #0F52BA;
+      --link-hover: #0B3C8A;
+      --line: #E2E8F0;
       --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       --font-display: "Fraunces", Georgia, serif;
       --max: 1120px;
@@ -322,7 +321,7 @@ const description =
     }
 
     :focus-visible {
-      outline: 3px solid var(--link);
+      outline: 3px solid var(--accent);
       outline-offset: 3px;
       border-radius: 4px;
     }
@@ -419,24 +418,24 @@ const description =
 
     .btn-header {
       background: var(--accent);
-      color: var(--hero-bg);
+      color: #FFFFFF;
       padding-inline: 14px;
       font-size: 14px;
     }
 
     .btn-header:hover {
-      background: #FFE09A;
-      color: var(--hero-bg);
+      background: #115E59;
+      color: #FFFFFF;
     }
 
     .btn-primary {
       background: var(--accent);
-      color: var(--hero-bg);
+      color: #FFFFFF;
     }
 
     .btn-primary:hover {
-      background: #FFE09A;
-      color: var(--hero-bg);
+      background: #115E59;
+      color: #FFFFFF;
     }
 
     .btn-ghost {
@@ -514,7 +513,7 @@ const description =
       width: 136px;
       height: 136px;
       border-radius: 14px;
-      background: var(--accent);
+      background: var(--hero-panel);
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -528,17 +527,17 @@ const description =
 
     .serp-url {
       font-size: 13px;
-      color: var(--hero-muted);
+      color: #99F6E4;
       margin: 0 0 6px;
     }
 
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.75rem, 12vw, 5.75rem);
+      font-size: clamp(2.1rem, 8vw, 3.6rem);
       font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      margin: 0 0 10px;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
       color: var(--hero-ink);
     }
 
@@ -546,7 +545,7 @@ const description =
       margin: 0 0 12px;
       font-size: 16px;
       font-weight: 600;
-      color: var(--accent);
+      color: #5EEAD4;
     }
 
     .hero-bio {
@@ -750,11 +749,11 @@ const description =
 
     .link-grid a {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 60px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
       padding: 10px 14px;
-      line-height: 1.45;
       background: var(--surface);
       border-radius: 10px;
       color: var(--ink);
@@ -770,6 +769,7 @@ const description =
       font-size: 13px;
       font-weight: 400;
       color: var(--muted);
+      text-align: right;
     }
 
     /* Capabilities & Experience */
@@ -784,11 +784,13 @@ const description =
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 24px;
+      gap: 14px;
     }
 
     .stack-item {
-      max-width: 34rem;
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 18px 20px;
     }
 
     .stack-item h3 {
@@ -807,7 +809,7 @@ const description =
       display: inline-block;
       font-size: 13px;
       font-weight: 700;
-      color: var(--hero-bg);
+      color: var(--accent);
       margin-bottom: 4px;
     }
 
@@ -910,30 +912,9 @@ const description =
       }
     }
   
-    .hero :focus-visible,
-    .topbar :focus-visible,
-    .contact-band :focus-visible {
-      outline-color: #FFFFFF;
-    }
-
-    .group-block,
-    #ket-qua,
-    #viec-lam,
-    #kinh-nghiem {
-      scroll-margin-top: 150px;
-    }
-
-    .spaced {
-      margin-top: 64px;
-    }
-
-    @media (min-width: 768px) {
-      .link-grid a {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        min-height: 48px;
-      }
+    .hero :focus-visible, .topbar :focus-visible, .contact-band :focus-visible { outline-color: #5EEAD4; }
+    #ket-qua, #viec-lam, #kinh-nghiem { scroll-margin-top: 140px; }
+    @media (max-width: 480px) {
+      .link-grid a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.5; }
     }
 </style>
