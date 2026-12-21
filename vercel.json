@@ -4,6 +4,11 @@
       "source": "/cv",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/cv/",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
