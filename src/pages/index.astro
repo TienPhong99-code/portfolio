@@ -1,4 +1,5 @@
 ---
+const site = "https://phonght-dev.vercel.app";
 const title = "Hồ Tiên Phong | Lập trình website và SEO";
 const description =
   "Hồ Tiên Phong làm website, SEO và content: các website đã xây dựng và làm SEO, kinh nghiệm, liên hệ.";
@@ -18,6 +19,15 @@ const description =
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:url" content={`${site}/`} />
+    <meta property="og:image" content={`${site}/og.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hồ Tiên Phong, lập trình website và SEO" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={`${site}/`} />
   </head>
   <body>
   <a class="skip-link" href="#ket-qua">Chuyển tới danh sách website</a>
