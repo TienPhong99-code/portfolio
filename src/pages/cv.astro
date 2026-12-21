@@ -1,0 +1,395 @@
+---
+// CV online. Mục nào để "" thì tự ẩn trên trang: điền vào là hiện ra.
+const info = {
+  zalo: "", // ví dụ "0901234567"
+  email: "phonght.dev@gmail.com",
+  city: "", // ví dụ "TP. Hồ Chí Minh"
+  education: "", // ví dụ "Trường … , ngành …, 2021"
+  hours: "", // ví dụ "15"
+  startDate: "", // ví dụ "05/01/2027"
+};
+
+const skills = [
+  ["Content website", "Chọn từ khoá, lên dàn ý, đăng và tối ưu bài trên WordPress."],
+  ["Kịch bản video ngắn", "Dùng ChatGPT, Gemini, Claude để lên ý và viết nháp, sau đó tự kiểm tra và chỉnh lại."],
+  ["Hình ảnh sản phẩm", "Dựng ảnh và video quảng cáo từ ảnh chụp bằng công cụ AI. Đọc và xuất file từ Figma."],
+  ["Nút gọi, nút Zalo", "Viết lời mời và đặt nút trong bài để người đọc nhắn hỏi mua."],
+  ["Báo cáo", "Lấy số từ Google Search Console, tổng hợp trên Google Sheets theo tuần và theo tháng."],
+];
+
+const jobs = [
+  "Theo dõi và tối ưu SEO cho hơn 20 website khách hàng, phần lớn là website bán hàng và dịch vụ.",
+  "Đăng bài từ bản thảo của đội content, tối ưu tiêu đề, mô tả và liên kết trong bài.",
+  "Gắn nút gọi và Zalo vào bài viết cho 9 website.",
+  "Lập báo cáo tuần cho khách: việc đã làm, kết quả, link kiểm tra.",
+  "Trước đó làm giao diện website WordPress và React cho các thương hiệu tại Việt Nam.",
+];
+
+const sites = [
+  ["Góc ẩm thực Acecook", "https://gocamthuc.acecookvietnam.vn/"],
+  ["Yola", "https://yola.vn/"],
+  ["Givral Bakery", "https://givralbakery.com.vn/"],
+  ["FBShop", "https://fbshop.vn/"],
+];
+
+const description =
+  "CV của Hồ Tiên Phong, ứng tuyển cộng tác viên Marketing Online: content website, kịch bản video ngắn, SEO.";
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0f4a3c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/assets/fonts/SFProDisplay/stylesheet.css" />
+    <title>CV Hồ Tiên Phong | Marketing Online</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content="CV Hồ Tiên Phong" />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <h1>Hồ Tiên Phong</h1>
+        <p class="role">Ứng tuyển cộng tác viên Marketing Online</p>
+        <p class="intro">
+          Tôi làm website và SEO tại Mona Media, muốn nhận thêm việc content
+          online và gắn bó lâu dài. Hằng ngày tôi làm việc với nội dung của nhiều
+          website bán hàng: tìm từ khoá, đăng và tối ưu bài, đọc số liệu rồi sửa
+          tiếp.
+        </p>
+        <address class="contact">
+          {info.zalo && <a class="btn" href={`https://zalo.me/${info.zalo}`}>Zalo {info.zalo}</a>}
+          <a class="btn" href={`mailto:${info.email}`}>{info.email}</a>
+          <button class="btn btn-line" type="button" id="save">Lưu PDF</button>
+          {info.city && <span class="city">{info.city}</span>}
+        </address>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section>
+        <h2>Việc tôi làm được</h2>
+        <dl>
+          {skills.map(([name, text]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section>
+        <h2>Kinh nghiệm</h2>
+        <div>
+          <h3>Mona Media</h3>
+          <p class="sub">Lập trình website và SEO, từ 2023 đến nay</p>
+          <ul>{jobs.map((job) => <li>{job}</li>)}</ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Sản phẩm đã làm</h2>
+        <div class="works">
+          <div>
+            <h3>Blog cá nhân hướng dẫn dùng AI</h3>
+            <p>
+              6 bài đã đăng, có bài hướng dẫn làm video quảng cáo sản phẩm từ ảnh
+              chụp. Tôi chọn chủ đề, chạy thử công cụ, kiểm tra số liệu và duyệt
+              bài; AI hỗ trợ viết nháp.
+            </p>
+          </div>
+          <div>
+            <h3>Dự án video Short cá nhân</h3>
+            <p>
+              Xây dựng ý tưởng, lời và quy trình sản xuất cho video dọc dưới 60
+              giây.
+            </p>
+          </div>
+          <div>
+            <h3>Website đã tham gia làm giao diện</h3>
+            <ul class="links">
+              {sites.map(([name, url]) => (
+                <li><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {info.education && (
+        <section>
+          <h2>Học vấn</h2>
+          <p>{info.education}</p>
+        </section>
+      )}
+
+      <section>
+        <h2>Thời gian</h2>
+        <p>
+          Làm online ngoài giờ hành chính{info.hours && `, khoảng ${info.hours} giờ mỗi tuần`}.
+          Có máy tính và internet riêng{info.startDate && `, bắt đầu được từ ${info.startDate}`}.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      document.getElementById("save")?.addEventListener("click", () => window.print());
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --green: #0f4a3c;
+    --mint: #dcebe4;
+    --sun: #ffd15c;
+    --ink: #1c2b26;
+    --soft: #52635c;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #fff;
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 "SF Pro Display", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    width: min(100% - 2.5rem, 60rem);
+    margin-inline: auto;
+  }
+
+  .top {
+    background: var(--green);
+    color: #fff;
+    padding: clamp(2.5rem, 8vw, 5.5rem) 0 clamp(2rem, 5vw, 3.5rem);
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 11.5vw, 7.25rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-left: -0.04em;
+  }
+
+  .role {
+    margin-top: 0.75rem;
+    color: var(--sun);
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .intro {
+    max-width: 38rem;
+    margin-top: 1.5rem;
+    color: var(--mint);
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    font-style: normal;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.875rem;
+    padding: 0 1.15rem;
+    border: 1.5px solid var(--sun);
+    border-radius: 0.5rem;
+    background: var(--sun);
+    color: var(--green);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn-line {
+    background: transparent;
+    color: var(--sun);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  main {
+    padding: clamp(1rem, 4vw, 2.5rem) 0 4rem;
+  }
+
+  section {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    gap: 0.75rem 2rem;
+    padding: clamp(1.5rem, 4vw, 2.25rem) 0;
+  }
+
+  section > * {
+    max-width: 42rem;
+  }
+
+  h2 {
+    color: var(--green);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  h3,
+  dt {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  dl,
+  .works {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  dd,
+  .sub,
+  .works p {
+    color: var(--soft);
+  }
+
+  main ul {
+    margin-top: 0.6rem;
+    padding-left: 1.15rem;
+    list-style: disc;
+  }
+
+  main li + li {
+    margin-top: 0.4rem;
+  }
+
+  main li::marker {
+    color: var(--green);
+  }
+
+  main .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.15rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  main .links li {
+    margin: 0;
+  }
+
+  .links a {
+    display: inline-block;
+    padding: 0.2rem 0;
+    color: var(--green);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 44rem) {
+    section {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html {
+      font-size: 9.6pt;
+    }
+
+    body {
+      line-height: 1.45;
+    }
+
+    .wrap {
+      width: auto;
+      margin-inline: 15mm;
+    }
+
+    .top {
+      padding: 11mm 0 8mm;
+    }
+
+    h1 {
+      font-size: 38pt;
+    }
+
+    .role {
+      font-size: 13pt;
+    }
+
+    .intro {
+      max-width: none;
+      margin-top: 0.8rem;
+    }
+
+    .contact {
+      margin-top: 1rem;
+    }
+
+    .btn {
+      min-height: 0;
+      padding: 0.35rem 0.8rem;
+    }
+
+    #save {
+      display: none;
+    }
+
+    main {
+      padding: 4mm 0 0;
+    }
+
+    section {
+      grid-template-columns: 40mm 1fr;
+      padding: 3.2mm 0;
+      break-inside: avoid;
+    }
+
+    section > * {
+      max-width: none;
+    }
+
+    dl,
+    .works {
+      gap: 0.55rem;
+    }
+
+    main li + li {
+      margin-top: 0.15rem;
+    }
+  }
+</style>
